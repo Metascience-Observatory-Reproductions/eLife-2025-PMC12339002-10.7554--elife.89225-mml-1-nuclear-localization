@@ -12,6 +12,10 @@
 Laboy R, Ndoci M, Syed ST, Vonolfen M, Ballhysa E, Droth T, Schilling K, Loehrke A, Atanassov I, Antebi A. "Hexokinase regulates Mondo-mediated longevity via the PPP and organellar dynamics". *eLife* 2025, 12:RP89225.
 DOI: <https://doi.org/10.7554/eLife.89225> - Europe PMC: <https://europepmc.org/article/PMC/PMC12339002>
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The values are in the figure source-data spreadsheets (open access, PMC12339002): `elife-89225-fig1-data1.xlsx` (sheets Figure 1D and Figure 1G), `elife-89225-fig1-figsupp1-data3.xlsx` (Figure S1L) and `elife-89225-fig3-figsupp1-data1.xlsx` (Figure S3A). Each column is one *C. elegans* group (for example "N2; luci", "glp-1; hxk-1i"); the values are MML-1::GFP nuclear localization. The repository's CSV transcribes the four sheets (1,158 numeric cells; non-breaking spaces in headers replaced by spaces).
@@ -198,7 +202,3 @@ cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
 
 **Funding stated** (Funding statement; Acknowledgements). "The funders had no role in study design, data collection and interpretation, or the decision to submit the work for publication. Open access funding provided by Max Planck Society." "This work was funded by the Max Planck Society and the Cologne Graduate School of Ageing Research (CGA)."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
