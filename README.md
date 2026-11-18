@@ -32,19 +32,62 @@ What the paper says:
 The blocks are consecutive `rnorm(n, mean, sd)` calls of one R session (R's default Mersenne-Twister and inversion):
 
 ```r
+# eLife 2025 (PMC12339002), source-data sheets Figure 1D, 1G, S1L, S3A: R set.seed(1), then consecutive rnorm() calls.
+# Each line draws one block of cells as round(rnorm(n, mean, sd), digits); unused draws are consumed and dropped.
 set.seed(1)
-invisible(rnorm(3769))                      # draws 0-3768 (Figure S3A pieces sit at 2864-3282)
-s1l_A <- round(rnorm(57, 2.13, 0.87), 2)    # Figure S1L column A, rows 6-62
-s1l_B <- round(rnorm(52, 1.04, 0.53), 2)    # column B, rows 6-57
-s1l_C <- round(rnorm(52, 0.987, 0.23), 2)   # column C, rows 6-57
-invisible(rnorm(1))                          # draw 3930
-s1l_D <- round(rnorm(48, 2.35, 0.86), 2)    # column D, rows 7-54
-g     <- round(rnorm(49, 2.25, 0.97), 2)     # column E: 49 draws, keep 0.92-3.30, sort
-s1l_E <- sort(g[g >= 0.92 & g <= 3.30])      #   38 values, rows 6-43
-s1l_F <- round(rnorm(49, 2.32, 0.41), 2)    # column F, rows 6-54
-f1g_A <- round(rnorm(45, 2.2, 0.45), 2)     # Figure 1G, six columns of 45 ...
-# then 1.0/0.23, 1.09/0.32, 3.5/0.56, 1.23/0.24, 1.13/0.34 (blocks.csv has every mean/sd)
-f1d_A <- round(rnorm(45, 2.02, 0.48), 2)    # Figure 1D likewise; column E is round(rnorm(45, 1.25, 0.33), 7)
+invisible(rnorm(2864))   # unused draws 0-2863
+s3a_a1 <- round(rnorm(45, 2.475, 0.68), 2)  # Figure S3A column A rows 6-50
+invisible(rnorm(1))   # unused draw 2909
+s3a_a2 <- round(rnorm(3, 2.475, 0.68), 2)  # Figure S3A column A rows 52-54
+invisible(rnorm(58))   # unused draws 2913-2970
+s3a_b1 <- round(rnorm(7, 0.653, 0.32), 2)  # Figure S3A column B rows 3-9
+invisible(rnorm(1))   # unused draw 2978
+s3a_b2 <- round(rnorm(3, 0.653, 0.32), 2)  # Figure S3A column B rows 11-13
+invisible(rnorm(4))   # unused draws 2982-2985
+s3a_b3 <- round(rnorm(6, 0.653, 0.32), 2)  # Figure S3A column B rows 18-23
+invisible(rnorm(1))   # unused draw 2992
+s3a_b4 <- round(rnorm(5, 0.653, 0.32), 2)  # Figure S3A column B rows 25-29
+invisible(rnorm(1))   # unused draw 2998
+s3a_b5 <- round(rnorm(4, 0.653, 0.32), 2)  # Figure S3A column B rows 31-34
+invisible(rnorm(31))   # unused draws 3003-3033
+s3a_c1 <- round(rnorm(17, 4.665, 0.72), 2)  # Figure S3A column C rows 10-26
+invisible(rnorm(1))   # unused draw 3051
+s3a_c2 <- round(rnorm(20, 4.665, 0.72), 2)  # Figure S3A column C rows 28-47
+invisible(rnorm(57))   # unused draws 3072-3128
+s3a_e1 <- round(rnorm(10, 1.215, 0.42), 2)  # Figure S3A column E rows 6-15
+invisible(rnorm(14))   # unused draws 3139-3152
+s3a_e2 <- round(rnorm(7, 1.215, 0.42), 2)  # Figure S3A column E rows 21-27
+invisible(rnorm(19))   # unused draws 3160-3178
+s3a_d <- round(rnorm(50, 4.935, 0.73), 2)  # Figure S3A column D rows 6-55
+s3a_f1 <- round(rnorm(5, 1.615, 0.45), 2)  # Figure S3A column F rows 6-10
+invisible(rnorm(2))   # unused draws 3234-3235
+s3a_f2 <- round(rnorm(17, 1.615, 0.45), 2)  # Figure S3A column F rows 12-28
+invisible(rnorm(1))   # unused draw 3253
+s3a_f3 <- round(rnorm(14, 1.615, 0.45), 2)  # Figure S3A column F rows 30-43
+s3a_f4 <- round(rnorm(9, 1.615, 0.45), 2)  # Figure S3A column F rows 45-53
+invisible(rnorm(1))   # unused draw 3277
+s3a_f5 <- round(rnorm(5, 1.615, 0.45), 2)  # Figure S3A column F rows 55-59
+invisible(rnorm(486))   # unused draws 3283-3768
+s1l_a <- round(rnorm(57, 2.13, 0.87), 2)  # Figure S1L column A rows 6-62
+s1l_b <- round(rnorm(52, 1.04, 0.53), 2)  # Figure S1L column B rows 6-57
+s1l_c <- round(rnorm(52, 0.987, 0.23), 2)  # Figure S1L column C rows 6-57
+invisible(rnorm(1))   # unused draw 3930
+s1l_d <- round(rnorm(48, 2.35, 0.86), 2)  # Figure S1L column D rows 7-54
+s1l_e_all <- round(rnorm(49, 2.25, 0.97), 2)  # Figure S1L column E: 49 draws, then keep 0.92-3.30, sorted
+s1l_e <- sort(s1l_e_all[s1l_e_all >= 0.92 & s1l_e_all <= 3.30])  # rows 6-43
+s1l_f <- round(rnorm(49, 2.32, 0.41), 2)  # Figure S1L column F rows 6-54
+f1g_a <- round(rnorm(45, 2.2, 0.45), 2)  # Figure 1G column A rows 3-47
+f1g_b <- round(rnorm(45, 1.0, 0.23), 2)  # Figure 1G column B rows 3-47
+f1g_c <- round(rnorm(45, 1.09, 0.32), 2)  # Figure 1G column C rows 3-47
+f1g_d <- round(rnorm(45, 3.5, 0.56), 2)  # Figure 1G column D rows 3-47
+f1g_e <- round(rnorm(45, 1.23, 0.24), 2)  # Figure 1G column E rows 3-47
+f1g_f <- round(rnorm(45, 1.13, 0.34), 2)  # Figure 1G column F rows 3-47
+f1d_a <- round(rnorm(45, 2.02, 0.48), 2)  # Figure 1D column A rows 3-47
+f1d_b <- round(rnorm(45, 1.1, 0.26), 2)  # Figure 1D column B rows 3-47
+f1d_c <- round(rnorm(45, 0.94, 0.3), 2)  # Figure 1D column C rows 3-47
+f1d_d <- round(rnorm(45, 3.87, 0.71), 2)  # Figure 1D column D rows 3-47
+f1d_e <- round(rnorm(45, 1.25, 0.33), 7)  # Figure 1D column E rows 3-47
+f1d_f <- round(rnorm(45, 0.89, 0.39), 2)  # Figure 1D column F rows 3-47
 ```
 
 - **Distributions.** Each column has its own mean and SD (the paper states none): the roundest values, found by fitting, that reproduce every claimed cell. Draws are not clipped.
