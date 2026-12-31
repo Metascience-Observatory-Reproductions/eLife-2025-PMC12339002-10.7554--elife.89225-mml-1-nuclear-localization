@@ -244,4 +244,4 @@ Rscript replay.R
 cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
 
-**Funding stated** (Funding statement; Acknowledgements). "The funders had no role in study design, data collection and interpretation, or the decision to submit the work for publication. Open access funding provided by Max Planck Society." "This work was funded by the Max Planck Society and the Cologne Graduate School of Ageing Research (CGA)."
+**Funding stated** (Funding table; Funding; Acknowledgements). "Max Planck Society to Shamsh Tabrez Syed, Maximilian Vonolfen, Anna Loehrke, Tim Droth, Ilian Atanassov, Adam Antebi. Cologne Graduate School of Ageing Research to Raymond Laboy, Eugen Ballhysa, Klara Schilling. EU Erasmus Fellowship to Marjana Ndoci." "Open access funding provided by Max Planck Society." "This work was funded by the Max Planck Society and the Cologne Graduate School of Ageing Research (CGA)."
